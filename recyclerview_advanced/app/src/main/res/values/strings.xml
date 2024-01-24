@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">main</string>
+    <string name="last_known_location">Last known location:</string>
+    <string name="status">%s - %s</string>
 </resources>

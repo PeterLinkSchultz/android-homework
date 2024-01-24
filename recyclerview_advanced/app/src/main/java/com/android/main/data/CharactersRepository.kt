@@ -11,7 +11,7 @@ class CharactersRepository {
 
     fun getPagedList(): Flow<PagingData<CharacterDto>> {
         return Pager(
-            config = PagingConfig(pageSize =  20),
+            config = PagingConfig(pageSize = 5),
             pagingSourceFactory = { CharactersPagingSource() }
         ).flow
     }

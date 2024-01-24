@@ -3,7 +3,6 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("kotlin-parcelize")
     id("kotlin-kapt")
-    id("com.google.devtools.ksp").version("1.6.10-1.0.4")
 }
 
 android {
@@ -64,13 +63,13 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:$liveDataVersion")
 
     //Moshi
-    val moshiVersion = "1.14.0"
+    val moshiVersion = "1.15.0"
 
     implementation("com.squareup.moshi:moshi:$moshiVersion")
     implementation("com.squareup.moshi:moshi-kotlin:$moshiVersion")
-    kapt("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.6.0")
-//    kapt("com.squareup.moshi:moshi-kotlin-codegen:$moshiVersion")
-    ksp("com.squareup.moshi:moshi-kotlin-codegen:$moshiVersion")
+    kapt("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.9.0")
+    kapt("com.squareup.moshi:moshi-kotlin-codegen:$moshiVersion")
+//    ksp("com.squareup.moshi:moshi-kotlin-codegen:$moshiVersion")
 
     //Retrofit
     val retrofitVersion = "2.9.0"

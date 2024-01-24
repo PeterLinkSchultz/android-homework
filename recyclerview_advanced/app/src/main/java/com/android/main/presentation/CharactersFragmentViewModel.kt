@@ -15,11 +15,7 @@ class CharactersFragmentViewModel: ViewModel() {
 
     private val repository = CharactersRepository()
 
-//    val liveData = MutableLiveData<>
-
     fun getList(): Flow<PagingData<CharacterDto>> {
-        val flow = repository.getPagedList().cachedIn(viewModelScope)
-
-        return flow
+        return repository.getPagedList().cachedIn(viewModelScope)
     }
 }

@@ -6,6 +6,6 @@ import retrofit2.http.Query
 
 interface CharacterApi {
 
-    @GET("/character/")
+    @GET("character/")
     suspend fun getList(@Query("page") page: Int): ResponseDto
 }

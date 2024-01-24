@@ -1,22 +1,37 @@
 package com.android.main.presentation
 
+import android.content.res.Resources
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import com.android.main.R
 import com.android.main.data.dto.CharacterDto
 import com.android.main.databinding.CharacterItemFragmentBinding
+import com.android.main.entity.Status
+import com.bumptech.glide.Glide
 
-class CharactersAdapter: PagingDataAdapter<CharacterDto, CharactersAdapter.Holder>(DiffUtilCallback()) {
-
+class CharactersAdapter(val resources: Resources): PagingDataAdapter<CharacterDto, CharactersAdapter.Holder>(DiffUtilCallback()) {
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val item = getItem(position)
 
         item?.let {
             holder.viewBinding.name.text = it.name
+            Glide.with(holder.viewBinding.root)
+                .load(item.image)
+                .placeholder(R.drawable.img_glide_placeholder)
+                .into(holder.viewBinding.avatar)
+            val statusColorResource = when(item.status) {
+                Status.Alive -> R.drawable.status_alive
+                Status.Dead -> R.drawable.status_dead
+                Status.unknown -> R.drawable.status_unknown
+            }
+            holder.viewBinding.status.text = resources.getString(R.string.status, item.status, item.species);
+            holder.viewBinding.statusColor.setImageResource(statusColorResource)
+            holder.viewBinding.location.text = item.location.name
         }
     }
 

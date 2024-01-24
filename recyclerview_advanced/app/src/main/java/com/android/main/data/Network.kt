@@ -6,7 +6,7 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.create
 
 object Network {
-    private const val URL = "https://kinopoiskapiunofficial.tech/api/"
+    private const val URL = "https://rickandmortyapi.com/api/"
 
     private val okHttpClient = OkHttpClient.Builder()
         .addNetworkInterceptor(LogInterceptor()).build()

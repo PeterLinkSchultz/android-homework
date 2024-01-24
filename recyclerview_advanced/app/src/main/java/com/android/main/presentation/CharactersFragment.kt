@@ -43,14 +43,13 @@ class CharactersFragment: Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         with(binding.characterList) {
-            listAdapter = CharactersAdapter()
+            listAdapter = CharactersAdapter(resources)
             adapter = listAdapter
             layoutManager = LinearLayoutManager(this@CharactersFragment.context, RecyclerView.VERTICAL, false)
-//            addItemDecoration(VerticalGridItemDecorator(context, 16))
+            addItemDecoration(CharacterItemDecorator(context, 16))
             setHasFixedSize(true)
         }
         viewModel.getList().onEach {
-            Log.i("Load on each", it.toString())
             listAdapter.submitData(it)
         }.launchIn(viewLifecycleOwner.lifecycleScope)
     }
