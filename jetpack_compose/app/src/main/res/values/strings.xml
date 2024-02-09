@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">main</string>
+    <string name="last_known_location">Last known location:</string>
+    <string name="status">%s - %s</string>
+    <string name="live_status">Live status</string>
+    <string name="characters">Characters</string>
+    <string name="locations">Locations</string>
+    <string name="gender">Species and gender</string>
+    <string name="first_seen">First seen in</string>
+    <string name="episodes">Episodes</string>
+    <string name="with_colon">%s:</string>
+    <string name="with_brackets">%s (%s)</string>
+    <string name="personal_details">Personal details</string>
+    <string name="back">Back</string>
+</resources>
