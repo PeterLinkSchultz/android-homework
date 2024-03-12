@@ -28,7 +28,7 @@ class App: Application() {
                 module {
                     single { MyWheelDealer() }
                     single { MyFrameFactory() }
-                    factory<KoinBicycleFactory> { KoinBicycleFactory(get(), get()) }
+                    single<BicycleFactory> { KoinBicycleFactory(get(), get()) }
                 }
             )
         }

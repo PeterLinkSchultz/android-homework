@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
                             val context = LocalContext.current
 
                             Button(onClick = {
-                                val bicycleFactory: KoinBicycleFactory = get()
+                                val bicycleFactory: BicycleFactory = get()
                                 val bicycle = bicycleFactory.build("Koin", 255255255)
 
                                 Toast(context).apply {
