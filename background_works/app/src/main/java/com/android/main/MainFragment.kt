@@ -2,7 +2,6 @@ package com.android.main
 
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,7 +10,9 @@ import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.work.WorkManager
 import com.android.main.databinding.MainFragmentBinding
+import java.time.format.DateTimeFormatter
 import java.util.UUID
+import java.time.*
 
 class MainFragment: Fragment() {
 
@@ -40,7 +41,6 @@ class MainFragment: Fragment() {
             setOnTimeChangedListener { _, hourOfDay, minute ->
                 timeShiftingInSeconds = ((hourOfDay * 60 + minute) * 60).toLong()
             }
-
         }
 
         binding.setAlarmButton.setOnClickListener {
@@ -59,21 +59,27 @@ class MainFragment: Fragment() {
 
     private fun observeWork(id: UUID) {
         WorkObserver.observe(id, viewLifecycleOwner, requireContext()) {
-            val value = it.outputData.getLong(CalculateTimeWorker.TIME_KEY, 0).toString()
+            val value = it.outputData.getLong(CalculateTimeWorker.TIME_KEY, 0)
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                createAlarmByTime()
-            }
+                createAlarmByTime(value)
 
-            Log.i("Time", value)
-            Toast.makeText(requireContext(), "Time is $value", Toast.LENGTH_SHORT).show()
+            val date = Instant.ofEpochMilli(value.times(1000))
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime()
+
+            val formatted = date.format(
+                DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"))
+
+            Toast.makeText(requireContext(), "Time is $formatted", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun createAlarmByTime() {
+    private fun createAlarmByTime(triggerTimeInSeconds: Long) {
         val alarm = Alarm(requireContext())
         
-        alarm.scheduleAlarmByTime(1L)
+        alarm.scheduleAlarmByTime(triggerTimeInSeconds)
     }
 }
