@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">main</string>
+    <string name="menu_weather">Weather</string>
+    <string name="menu_cities">Cities</string>
+</resources>
