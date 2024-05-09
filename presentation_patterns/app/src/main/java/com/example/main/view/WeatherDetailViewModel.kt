@@ -11,6 +11,7 @@ import com.example.main.domain.WeatherDetailUseCase
 import com.example.main.entity.WeatherDetail
 import com.example.main.entity.room.WeatherInfo
 import com.example.main.presentation.LoadDataState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 
 class WeatherDetailViewModel(

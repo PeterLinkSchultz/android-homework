@@ -3,3 +3,10 @@ plugins {
     alias(libs.plugins.androidApplication) apply false
     alias(libs.plugins.jetbrainsKotlinAndroid) apply false
 }
+configurations.all {
+    resolutionStrategy.eachDependency {
+        when {
+            requested.name == "javapoet" -> useVersion("1.13.0")
+        }
+    }
+}

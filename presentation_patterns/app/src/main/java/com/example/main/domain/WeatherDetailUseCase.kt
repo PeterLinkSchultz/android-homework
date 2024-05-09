@@ -6,8 +6,9 @@ import com.example.main.data.dto.WeatherDetailDto
 import com.example.main.data.dto.toWeatherInfo
 import com.example.main.entity.WeatherDetail
 import com.example.main.entity.room.WeatherInfo
+import javax.inject.Inject
 
-class WeatherDetailUseCase(
+class WeatherDetailUseCase @Inject constructor(
     private val weatherApiRepository: WeatherApiRepository,
     private val weatherSavedRepository: WeatherSavedRepository
 ) {

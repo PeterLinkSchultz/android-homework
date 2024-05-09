@@ -18,13 +18,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.main.R
 import com.example.main.presentation.navigation.MainDestinations.CITIES_ROUTE
 import com.example.main.view.WeatherDetailViewModel
 
 @Composable
-fun SearchWeatherScreen(viewModel: WeatherDetailViewModel, navController: NavController) {
+fun SearchWeatherScreen(view: WeatherDetailViewModel?, navController: NavController) {
+    val viewModel: WeatherDetailViewModel = viewModel()
     var text by remember { mutableStateOf(TextFieldValue(viewModel.getLastSearchedCity())) }
 
     Row(modifier = Modifier.padding(8.dp)) {

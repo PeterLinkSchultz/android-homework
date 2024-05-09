@@ -13,15 +13,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.main.presentation.navigation.MainDestinations
 import com.example.main.view.WeatherDetailViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @Composable
-fun SavedWeatherScreen(viewModel: WeatherDetailViewModel, navController: NavController) {
+fun SavedWeatherScreen(v: WeatherDetailViewModel, navController: NavController) {
     val coroutineScope = rememberCoroutineScope()
     val cities = remember { mutableStateOf<List<String>?>(null) }
+    val viewModel: WeatherDetailViewModel = viewModel()
 
     LaunchedEffect(key1 = "cities") {
         coroutineScope.launch {

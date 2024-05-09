@@ -15,12 +15,14 @@ import com.example.main.presentation.navigation.BottomMenu
 import com.example.main.presentation.navigation.NavGraph
 import com.example.main.ui.theme.MainTheme
 import com.example.main.view.WeatherDetailViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
-    private val viewModel: WeatherDetailViewModel by viewModels {
-        App.component.viewModelFactory()
-    }
+//
+//    private val viewModel: WeatherDetailViewModel by viewModels {
+//        App.component.viewModelFactory()
+//    }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,7 +37,7 @@ class MainActivity : ComponentActivity() {
                         BottomMenu(navController = navController)
                     }
                 ) {
-                    NavGraph(viewModel, navController, Modifier.padding(it))
+                    NavGraph(null, navController, Modifier.padding(it))
                 }
             }
         }

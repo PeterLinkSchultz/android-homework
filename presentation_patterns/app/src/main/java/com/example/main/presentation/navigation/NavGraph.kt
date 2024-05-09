@@ -22,7 +22,7 @@ object MainDestinations {
 }
 
 @Composable
-fun NavGraph(viewModel: WeatherDetailViewModel, navController: NavHostController, modifier: Modifier, startDestination: String = MainDestinations.CITIES_ROUTE) {
+fun NavGraph(viewModel: WeatherDetailViewModel?, navController: NavHostController, modifier: Modifier, startDestination: String = MainDestinations.CITIES_ROUTE) {
     NavHost(
         navController = navController,
         startDestination = startDestination
@@ -30,14 +30,14 @@ fun NavGraph(viewModel: WeatherDetailViewModel, navController: NavHostController
         composable(MainDestinations.CITIES_ROUTE) {
             SearchWeatherScreen(viewModel, navController)
         }
-        composable(MainDestinations.CITY_DETAIL_ROUTE) {
-            WeatherDetailScreen(viewModel, it.arguments?.getString(CITY_NAME_KEY))
-        }
-        composable(MainDestinations.SAVED_CITIES_ROUTE) {
-            SavedWeatherScreen(viewModel, navController)
-        }
-        composable(MainDestinations.SAVED_CITY_DETAIL_ROUTE) {
-            SavedWeatherDetailScreen(viewModel, it.arguments?.getString(CITY_NAME_KEY))
-        }
+//        composable(MainDestinations.CITY_DETAIL_ROUTE) {
+//            WeatherDetailScreen(viewModel, it.arguments?.getString(CITY_NAME_KEY))
+//        }
+//        composable(MainDestinations.SAVED_CITIES_ROUTE) {
+//            SavedWeatherScreen(viewModel, navController)
+//        }
+//        composable(MainDestinations.SAVED_CITY_DETAIL_ROUTE) {
+//            SavedWeatherDetailScreen(viewModel, it.arguments?.getString(CITY_NAME_KEY))
+//        }
     }
 }
