@@ -14,7 +14,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.main.presentation.navigation.BottomMenu
 import com.example.main.presentation.navigation.NavGraph
 import com.example.main.ui.theme.MainTheme
-import com.example.main.view.WeatherDetailViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -37,7 +36,7 @@ class MainActivity : ComponentActivity() {
                         BottomMenu(navController = navController)
                     }
                 ) {
-                    NavGraph(null, navController, Modifier.padding(it))
+                    NavGraph(navController, Modifier.padding(it))
                 }
             }
         }

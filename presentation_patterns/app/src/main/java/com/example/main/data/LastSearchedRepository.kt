@@ -2,8 +2,9 @@ package com.example.main.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import javax.inject.Inject
 
-class LastSearchedRepository(private val context: Context) {
+class LastSearchedRepository @Inject constructor(private val context: Context) {
 
     fun getLastCity(): String {
         val sharedPreferences = context.getSharedPreferences(LAST_SAVED, Context.MODE_PRIVATE)

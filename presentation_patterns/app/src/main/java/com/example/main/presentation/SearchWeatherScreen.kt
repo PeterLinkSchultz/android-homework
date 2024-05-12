@@ -22,11 +22,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.main.R
 import com.example.main.presentation.navigation.MainDestinations.CITIES_ROUTE
-import com.example.main.view.WeatherDetailViewModel
+import com.example.main.view.WeatherDetailViewModelHilt
 
 @Composable
-fun SearchWeatherScreen(view: WeatherDetailViewModel?, navController: NavController) {
-    val viewModel: WeatherDetailViewModel = viewModel()
+fun SearchWeatherScreen(navController: NavController) {
+    val viewModel: WeatherDetailViewModelHilt = viewModel()
     var text by remember { mutableStateOf(TextFieldValue(viewModel.getLastSearchedCity())) }
 
     Row(modifier = Modifier.padding(8.dp)) {

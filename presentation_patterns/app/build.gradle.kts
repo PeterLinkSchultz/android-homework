@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
     id("kotlin-kapt")
-    id("com.google.dagger.hilt.android") version "2.51.1"
+    id("com.google.dagger.hilt.android") version "2.50"
 }
 
 android {
@@ -79,8 +79,8 @@ dependencies {
     implementation("com.google.dagger:dagger:2.50")
     kapt("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.9.0")
     kapt("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.9.0")
-    kapt("com.google.dagger:dagger-compiler:2.50")
-    kapt("com.google.dagger:hilt-compiler:2.51.1")
+//    kapt("com.google.dagger:dagger-compiler:2.50")
+    kapt("com.google.dagger:hilt-compiler:2.50")
 
     val moshiVersion = "1.15.0"
     implementation("com.squareup.moshi:moshi:$moshiVersion")

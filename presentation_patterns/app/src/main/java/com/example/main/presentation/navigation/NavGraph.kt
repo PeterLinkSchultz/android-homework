@@ -22,13 +22,13 @@ object MainDestinations {
 }
 
 @Composable
-fun NavGraph(viewModel: WeatherDetailViewModel?, navController: NavHostController, modifier: Modifier, startDestination: String = MainDestinations.CITIES_ROUTE) {
+fun NavGraph(navController: NavHostController, modifier: Modifier, startDestination: String = MainDestinations.CITIES_ROUTE) {
     NavHost(
         navController = navController,
         startDestination = startDestination
     ) {
         composable(MainDestinations.CITIES_ROUTE) {
-            SearchWeatherScreen(viewModel, navController)
+            SearchWeatherScreen(navController)
         }
 //        composable(MainDestinations.CITY_DETAIL_ROUTE) {
 //            WeatherDetailScreen(viewModel, it.arguments?.getString(CITY_NAME_KEY))

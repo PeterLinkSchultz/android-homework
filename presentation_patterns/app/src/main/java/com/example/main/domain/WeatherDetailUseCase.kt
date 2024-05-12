@@ -8,7 +8,7 @@ import com.example.main.entity.WeatherDetail
 import com.example.main.entity.room.WeatherInfo
 import javax.inject.Inject
 
-class WeatherDetailUseCase @Inject constructor(
+class WeatherDetailUseCase (
     private val weatherApiRepository: WeatherApiRepository,
     private val weatherSavedRepository: WeatherSavedRepository
 ) {

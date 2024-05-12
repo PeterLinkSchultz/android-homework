@@ -2,6 +2,7 @@ package com.example.main.data
 
 import android.util.Log
 import com.example.main.data.dto.WeatherApiResponseDto
+import javax.inject.Inject
 
 class WeatherApiRepository {
 
